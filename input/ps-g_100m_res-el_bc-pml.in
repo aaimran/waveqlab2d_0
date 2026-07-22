@@ -1,0 +1,89 @@
+# waveqlab2d input file for point source with Gaussian source
+
+# Output settings
+output_prefix = ps-g_100m_res-el_bc-pml
+output_format = npz
+output_compression = uncompressed
+output_streaming = false
+output_timing = true
+output_mode = subdomain
+output_xlim = -10,10
+output_ylim = 0,20
+station_file = none
+station_stride = 1
+station_interpolation = nearest
+station_include_fault = true
+iplot = 1
+
+# Boundary conditions
+absorbing_method = pml
+pml_width = 20
+pml_profile_order = 3
+pml_reflection_target = 1e-6
+pml_max_damping = auto
+boundary_x_left = absorbing
+boundary_x_right = absorbing
+boundary_y_surface = free
+boundary_y_depth = absorbing
+pml_x_left = true
+pml_x_right = true
+pml_y_surface = false
+pml_y_depth = true
+
+# Material properties
+response = elastic
+q_storage = conventional
+coarse_grain = false
+coarse_grain_tile_x = 2
+coarse_grain_tile_y = 2
+coarse_grain_pattern = cyclic
+coarse_grain_seed = 0
+q_mechanisms = 8
+q_fit_fmin = 0.05
+q_fit_fmax = 10.0
+q_coeff_source = builtin
+q_coeff_file = none
+q_fit_method = least_squares
+Qp = 1000000000.0
+Qs = 1000000000.0
+q_transition_frequency = 1.0
+q_gamma_p = 0.0
+q_gamma_s = 0.0
+Qp0 = 1000000000.0
+Qs0 = 1000000000.0
+q_min = 15.0
+q_low_loss_threshold = 200.0
+
+# Simulation settings
+cfl = 0.5
+tend = 10.0
+fd_type = central
+sbp_family = diagonal
+fd_order = 6
+order = 6
+mode = II
+
+# Interface properties
+interface = none
+
+# Domain geometry
+x_left_length = 12.0
+x_right_length = 12.0
+y_length = 22.0
+x_left_resolution = 0.1
+x_right_resolution = 0.1
+y_resolution = 0.1
+
+# Material properties
+cp = 6.0
+cs = 3.464
+rho = 2.6702
+
+# Point source
+simulation_type = PointSource
+source_type = Gaussian
+M0 = 0.02824
+x0 = 0.0
+y0 = 10.0
+t0 = 1.0
+T = 0.2

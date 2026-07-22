@@ -1,0 +1,82 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "waveqlab2d"
+version = "0.1.0"
+description = "2D dynamic rupture simulation solver using Numba"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy==2.4.6",
+    "numba==0.65.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "ruff>=0.8",
+]
+hdf5 = [
+    "h5py>=3.11",
+]
+cuda = [
+    "numba-cuda",
+]
+mps = [
+    "torch>=2.12",
+]
+fit = [
+    "scipy>=1.11",
+]
+viz = [
+    "dash==4.2.0",
+    "dash-bootstrap-components==2.0.4",
+    "plotly==6.8.0",
+    "matplotlib==3.11.0",
+    "pillow==12.2.0",
+]
+
+[project.scripts]
+waveqlab2d = "cli_2d:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+py-modules = [
+    "cli_2d",
+    "config_2d",
+    "domain_2d",
+    "fault_2d",
+    "kernels_2d",
+    "models_2d",
+    "compute_2d",
+    "gpu_memory_2d",
+    "output_writer_2d",
+    "simulation_2d",
+    "source_2d",
+]
+packages = ["kernels"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+markers = [
+    "cuda: requires a real NVIDIA CUDA device",
+    "mps: requires a real Apple Metal MPS device",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+extend-exclude = [
+    "auxiliary",
+    "i_app_dash.py",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*.py" = ["E402"]
+"waveqlab2d.py" = ["E402"]

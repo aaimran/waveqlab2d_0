@@ -1,0 +1,37 @@
+# ==============================================================================
+# WaveQLab 2D Solver (Numba Edition) & Visualizer - Python Requirements
+# ==============================================================================
+# Mirrors pyproject.toml core + common extras (viz, mps, hdf5, fit).
+# Optional install: pip install -e ".[mps,hdf5,viz,fit,dev]"
+# Requires: Python >= 3.10
+# ==============================================================================
+
+# Core Computational Libraries (CPU solver)
+numpy==2.4.6
+numba==0.65.1
+
+# Apple Metal / MPS (--backend mps; needs torch.mps.compile_shader)
+# Pin minimum: PyTorch < 2.12 lacks compile_shader and will fail on MPS path
+torch>=2.12
+
+# HDF5 output (output_format=hdf5, output_streaming=true)
+h5py>=3.11
+
+# Q coefficient fitting (q_fit_method / least_squares paths)
+scipy>=1.11
+
+# Interactive Visualizer Dashboard (Python Dash)
+dash==4.2.0
+dash-bootstrap-components==2.0.4
+plotly==6.8.0
+
+# Post-processing and Animation Plots
+matplotlib==3.11.0
+pillow==12.2.0
+
+# NVIDIA CUDA (--backend cuda) — install only on NVIDIA systems
+# numba-cuda
+
+# Development
+# pytest>=8
+# ruff>=0.8

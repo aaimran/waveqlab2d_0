@@ -1,0 +1,2 @@
+[console_scripts]
+waveqlab2d = cli_2d:main
